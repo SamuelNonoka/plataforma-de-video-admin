@@ -1,26 +1,38 @@
-import { Box, ThemeProvider } from "@mui/material";
+import { Box, ThemeProvider, Typography } from "@mui/material";
 import "./App.css";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
 import { appTheme } from "./config/theme";
 import { createBrowserRouter, RouterProvider } from "react-router";
-
-const Home = () => {
-  return <Box>Home</Box>;
-};
-
-const About = () => {
-  return <Box>About</Box>;
-};
+import { CategoryList } from "./features/categories/ListCategory";
+import { CategoryCreate } from "./features/categories/CreateCategory";
+import { CategoryEdit } from "./features/categories/EditCategory";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: Home,
+    Component: CategoryList,
   },
   {
-    path: "/about",
-    Component: About,
+    path: "/categories",
+    Component: CategoryList,
+  },
+  {
+    path: "/categories/create",
+    Component: CategoryCreate,
+  },
+  {
+    path: "/categories/:id/edit",
+    Component: CategoryEdit,
+  },
+  {
+    path: "*",
+    element: (
+      <Box sx={{ color: "white " }}>
+        <Typography variant="h1">404</Typography>
+        <Typography variant="h1">Page not found</Typography>
+      </Box>
+    ),
   },
 ]);
 
